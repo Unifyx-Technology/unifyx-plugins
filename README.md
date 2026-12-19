@@ -18,7 +18,7 @@
 
 ## 按需安装
 
-选择已审核的标签或解压发行包，保留隐藏目录。进入包含 `plugins/` 的根目录，只执行所选客户端的步骤。安装会写入个人配置。更新时核对来源、版本和差异，在新会话验证加载结果。
+从项目根目录运行 `make plugins-init`，核对指针后进入 `plugins/unifyx-plugins/`。独立使用时可检出已审核的提交或解压发行包，保留隐藏目录。进入包含 `plugins/` 的根目录，只执行所选客户端的步骤。安装会写入个人配置。更新时核对来源、版本和差异，在新会话验证加载结果。
 
 **Codex**　使用支持 [插件目录](https://developers.openai.com/codex/plugins/build/) 的 CLI。安装后用 `$unifyx-dev:unifyx-flow` 选择技能。
 
@@ -40,9 +40,9 @@ claude plugin list
 
 ## 兼容与升级
 
-项目规则由目标仓库的 `AGENTS.md`、局部指令和固定的 `docs/unifyx-docs` 提供。通用模板负责项目入口，ERP 模板补充行业验收。插件无需作为项目子模块。未安装时可直接按表中步骤与项目命令完成任务。
+项目规则由目标仓库的 `AGENTS.md`、局部指令和固定的 `docs/unifyx-docs` 提供。通用模板负责项目入口，ERP 模板补充行业验收。两个模板均在 `plugins/unifyx-plugins/` 固定本库提交。检出子模块不会安装插件。未启用时可直接阅读[技能入口](plugins/unifyx-dev/skills/unifyx-flow/SKILL.md)，按项目命令执行。
 
-升级前记录当前版本，确认所选客户端只加载一份技能。用同一条只读请求复测。发现冲突时停用插件，按客户端流程恢复已验证版本。安装不授予项目写入、审批或发布权限。
+项目先在版本分支复核插件指针与 `submodule.plugins.bootstrap`，合并后再按需更新客户端。记录当前版本，确认所选客户端只加载一份技能。用同一条只读请求复测。发现冲突时停用插件，按客户端流程恢复已验证版本。安装不授予项目写入、审批或发布权限。
 
 工作流组织方式参考 [Cursor Plugins](https://github.com/cursor/plugins) 与 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的按任务分流和按需加载设计。
 
