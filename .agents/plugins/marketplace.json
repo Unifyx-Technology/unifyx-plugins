@@ -1,0 +1,20 @@
+{
+  "name": "unifyx",
+  "interface": {
+    "displayName": "Unifyx"
+  },
+  "plugins": [
+    {
+      "name": "unifyx-dev",
+      "source": {
+        "source": "local",
+        "path": "./plugins/unifyx-dev"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

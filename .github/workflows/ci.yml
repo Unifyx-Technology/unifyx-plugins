@@ -1,0 +1,75 @@
+name: CI
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  quality:
+    name: ${{ github.event_name == 'pull_request' && 'PR' || 'Push' }} / ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: lint
+            command: python3 -B tools/package.py lint
+          - check: build
+            command: python3 -B tools/package.py build
+          - check: test
+            command: python3 -B -m unittest discover -s tools -v
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13.18"
+      - name: Verify a single PR per version
+        if: github.event_name == 'pull_request' && matrix.check == 'lint'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+          SOURCE_OWNER: ${{ github.event.pull_request.head.repo.owner.login }}
+        run: |
+          set -eo pipefail
+          [[ "$GITHUB_HEAD_REF" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "::error::请将改动纳入 X.Y.Z 版本分支的 PR。"
+            exit 1
+          }
+          first=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=all -f base="$GITHUB_BASE_REF" -f head="$SOURCE_OWNER:$GITHUB_HEAD_REF" \
+            -f sort=created -f direction=asc -F per_page=1 --jq '.[0].number')
+          if [ "$first" != "$PR_NUMBER" ]; then
+            echo "::error::同一版本只能使用原 PR，请核对 #$first。"
+            exit 1
+          fi
+      - name: Load the shared naming gate
+        if: matrix.check == 'lint'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Unifyx-Technology/unifyx-docs
+          ref: f0af098c0dc5102bfbc293dbc7474bf6c897412b # v1.5.0
+          path: .ci-standards
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Verify naming and plugin version
+        if: matrix.check == 'lint'
+        run: |
+          set -eu
+          python3 -IB .ci-standards/tools/naming.py ci
+          case "$GITHUB_REF" in
+            refs/tags/v*) version="${GITHUB_REF_NAME#v}" ;;
+            refs/heads/main|refs/heads/master) exit 0 ;;
+            *) version="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" ;;
+          esac
+          python3 -B tools/package.py lint --version "${version%%-*}"
+      - run: ${{ matrix.command }}

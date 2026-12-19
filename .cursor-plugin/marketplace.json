@@ -1,0 +1,16 @@
+{
+  "name": "unifyx",
+  "owner": {
+    "name": "Unifyx Technology"
+  },
+  "plugins": [
+    {
+      "name": "unifyx-dev",
+      "source": "./plugins/unifyx-dev",
+      "description": "按项目规范规划、实现、排查、审阅和验证研发任务。"
+    }
+  ],
+  "metadata": {
+    "description": "Unifyx 跨项目研发工作流"
+  }
+}
