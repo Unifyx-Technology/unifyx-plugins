@@ -39,7 +39,7 @@ class SourceTest(unittest.TestCase):
         self.upstream = tmp / "fixtures"
         self.enterContext(patch.object(source, "URL", self.upstream.as_uri()))
         self.root = tmp / "catalog"
-        self.path = "sources/cursor-plugins"
+        self.path = "plugins/cursor_plugins"
         for root in (self.upstream, self.root):
             git(tmp, "init", "-b", "main", str(root))
         self.first = self.commit(self.upstream, "first")
@@ -116,6 +116,14 @@ class SourceTest(unittest.TestCase):
         git(self.root, "config", "-f", ".gitmodules", name, "other")
         with self.assertRaises(ValueError):
             source.pin(self.root)
+        self.assertFalse(self.checkout.exists())
+
+    def test_reject_duplicate_or_parent_module(self):
+        for path in ("plugins", self.path):
+            with self.subTest(path=path):
+                git(self.root, "config", "-f", ".gitmodules", "submodule.extra.path", path)
+                with self.assertRaises(ValueError):
+                    source.pin(self.root)
         self.assertFalse(self.checkout.exists())
 
     def test_reject_missing_pin_and_symlink(self):

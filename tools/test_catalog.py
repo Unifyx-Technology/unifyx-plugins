@@ -43,7 +43,7 @@ class SelectionTests(unittest.TestCase):
     def test_default_plan_references_original_documents(self):
         self.assertEqual(BASE, self.selected())
         plan = self.cli("plan")
-        self.assertIn("sources/cursor-plugins/pstack/skills/poteto-mode/", plan)
+        self.assertIn("plugins/cursor_plugins/pstack/skills/poteto-mode/", plan)
         self.assertIn("bug-fix.md", plan)
         self.assertNotIn("orchestrate", plan)
         self.assertEqual(plan, self.cli("select"))

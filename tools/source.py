@@ -6,7 +6,12 @@ import subprocess
 from pathlib import Path
 
 URL = "https://github.com/cursor/plugins.git"
-PATH = "sources/cursor-plugins"
+DIRECTORIES = {
+    "unifyx": "plugins/unifyx_plugins",
+    "cursor": "plugins/cursor_plugins",
+}
+PATH = DIRECTORIES["cursor"]
+# Keep the Git module name stable when its working directory moves.
 NAME = "cursor-plugins"
 
 
@@ -49,7 +54,7 @@ def pin(root: Path) -> str:
         ".gitmodules",
         "--get-regexp",
         r"^submodule\..*\.path$",
-        r"^sources(/cursor-plugins)?$",
+        r"^plugins(/cursor_plugins)?$",
     )
     key = f"submodule.{NAME}.url"
     if (
