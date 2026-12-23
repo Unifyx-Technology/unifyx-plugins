@@ -57,11 +57,11 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: Unifyx-Technology/unifyx-docs
-          ref: f0af098c0dc5102bfbc293dbc7474bf6c897412b # v1.5.0
+          ref: a2e8aa666ccdceb87e937bec5abc7c0a3c7e95e8 # v1.7.0
           path: .ci-standards
           persist-credentials: false
           sparse-checkout: tools
-      - name: Verify naming and plugin version
+      - name: Verify naming and registry version
         if: matrix.check == 'lint'
         run: |
           set -eu
@@ -72,4 +72,9 @@ jobs:
             *) version="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" ;;
           esac
           python3 -B tools/package.py lint --version "${version%%-*}"
+      - name: Verify pinned Markdown references without running upstream code
+        if: matrix.check == 'lint'
+        run: |
+          python3 -B tools/catalog.py fetch
+          python3 -B tools/catalog.py check --sources
       - run: ${{ matrix.command }}
