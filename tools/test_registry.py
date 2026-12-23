@@ -23,14 +23,14 @@ class RegistryTests(unittest.TestCase):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
         self.index = self.root / "registry.toml"
         self.index.write_text(SAMPLE)
-        self.item = self.root / "plugins/demo"
+        self.item = self.root / "plugins/unifyx_plugins/demo"
         self.item.mkdir(parents=True)
         (self.item / "guide.md").write_text("# Demo")
 
     def test_company_reference_is_available_offline(self):
         registry = catalog.read_registry(self.root, False)
         self.assertEqual(
-            registry["entries"]["demo"]["paths"], ["plugins/demo/guide.md"]
+            registry["entries"]["demo"]["paths"], ["plugins/unifyx_plugins/demo/guide.md"]
         )
         required, selected = catalog.resolve(
             registry, {"profiles": ["base", "engineering"]}
@@ -47,9 +47,9 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(
             registry["entries"]["unifyx-delivery"]["paths"],
             [
-                "plugins/unifyx-delivery/intake.md",
-                "plugins/unifyx-delivery/planning.md",
-                "plugins/unifyx-delivery/delivery.md",
+                "plugins/unifyx_plugins/unifyx-delivery/intake.md",
+                "plugins/unifyx_plugins/unifyx-delivery/planning.md",
+                "plugins/unifyx_plugins/unifyx-delivery/delivery.md",
             ],
         )
 
@@ -70,6 +70,18 @@ class RegistryTests(unittest.TestCase):
             with self.subTest(policy=policy), self.assertRaises(ValueError):
                 self.index.write_text(SAMPLE.replace("required", policy))
                 catalog.read_registry(self.root, False)
+
+    def test_provider_is_reviewed_and_cannot_fall_back_to_another(self):
+        self.index.write_text(SAMPLE.replace("unifyx", "unknown"))
+        with self.assertRaises(ValueError):
+            catalog.read_registry(self.root, False)
+        self.index.write_text(SAMPLE.replace("unifyx", "cursor"))
+        registry = catalog.read_registry(self.root, False)
+        self.assertEqual(
+            registry["entries"]["demo"]["paths"], ["plugins/cursor_plugins/demo/guide.md"]
+        )
+        with self.assertRaises(ValueError):
+            catalog.read_registry(self.root, True)
 
     def test_source_absent_is_distinct_from_missing_document(self):
         self.index.write_text(SAMPLE.replace("unifyx", "cursor"))

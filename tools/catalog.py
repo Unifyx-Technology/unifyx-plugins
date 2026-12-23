@@ -58,11 +58,12 @@ def read_registry(root, available):
             not in ("optional", "required", "restricted", "blocked")
             or not isinstance(entry.get("about"), str)
             or not entry["about"].strip()
-            or entry.get("origin", "cursor") not in ("cursor", "unifyx")
         ):
             raise ValueError(f"条目无效 {name}")
-        local = entry.get("origin") == "unifyx"
-        base = Path("plugins" if local else source.PATH) / name
+        origin = entry.get("origin", "cursor")
+        if not isinstance(origin, str) or origin not in source.DIRECTORIES:
+            raise ValueError(f"条目来源无效 {name}")
+        base = Path(source.DIRECTORIES[origin]) / name
         paths = entry.get("paths")
         if not isinstance(paths, list) or not paths:
             raise ValueError(f"缺少入口 {name}")
@@ -71,7 +72,7 @@ def read_registry(root, available):
                 r"(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.md", path
             ):
                 raise ValueError(f"仅支持条目内的 Markdown 路径 {path!r}")
-            if local or available:
+            if origin == "unifyx" or available:
                 document(root, base / path)
         if len(paths) != len(set(paths)):
             raise ValueError(f"条目存在重复路径 {name}")

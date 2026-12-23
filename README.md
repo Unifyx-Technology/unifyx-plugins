@@ -1,8 +1,21 @@
 # Unifyx Agent 工作流目录
 
-集中管理研发 Agent 可以查阅的工作流。项目按任务读取固定版本的 [Cursor Plugins 原文](https://github.com/cursor/plugins) 和[自研资料](plugins/README.md)。项目指令与[公司规范](https://github.com/Unifyx-Technology/unifyx-docs)约束实际操作。
+集中管理研发 Agent 可以查阅的工作流。项目按任务读取固定版本的 [Cursor Plugins 原文](https://github.com/cursor/plugins) 和[自研资料](plugins/unifyx_plugins/)。项目指令与[公司规范](https://github.com/Unifyx-Technology/unifyx-docs)约束实际操作。
 
 [工作流清单](registry.toml) · [贡献指南](CONTRIBUTING.md) · [发行索引](https://github.com/Unifyx-Technology/unifyx-plugins/releases) · [安全报告](SECURITY.md)
+
+## 插件来源
+
+[插件目录](plugins/README.md)按来源分组。每个第三方仓库独立锁定版本。
+
+```text
+plugins/
+├── unifyx_plugins/       公司自研
+│   └── unifyx-delivery/
+└── cursor_plugins/       cursor/plugins 子模块
+    ├── pstack/
+    └── …
+```
 
 ## 项目交付
 
@@ -10,9 +23,9 @@
 
 | 任务 | Agent 工作 |
 | --- | --- |
-| [首次提出需求](plugins/unifyx-delivery/intake.md) | 从用户描述起草范围与可观察的验收条件，核对关键决策 |
-| [规划与实施](plugins/unifyx-delivery/planning.md) | 拆分里程碑，关联需求、组件和测试 |
-| [验收与交接](plugins/unifyx-delivery/delivery.md) | 核实测试证据、交付状态、未测风险和后续反馈 |
+| [首次提出需求](plugins/unifyx_plugins/unifyx-delivery/intake.md) | 从用户描述起草范围与可观察的验收条件，核对关键决策 |
+| [规划与实施](plugins/unifyx_plugins/unifyx-delivery/planning.md) | 拆分里程碑，关联需求、组件和测试 |
+| [验收与交接](plugins/unifyx_plugins/unifyx-delivery/delivery.md) | 核实测试证据、交付状态、未测风险和后续反馈 |
 
 ## 在项目中使用
 
@@ -56,8 +69,8 @@ profiles = ["base", "engineering"]
 
 ## 维护与分发
 
-- [来源](.gitmodules)通过 `sources/cursor-plugins` 固定上游提交。更新时核对许可、内容、权限边界及回退点，通过版本 PR 采用。
-- [清单](registry.toml)定义组合、条目和参考路径。自研内容在 `plugins/` 中独立维护。
+- [来源](.gitmodules)通过 `plugins/cursor_plugins` 固定上游提交。更新时核对许可、内容、权限边界及回退点，通过版本 PR 采用。
+- [清单](registry.toml)定义组合、条目和参考路径。自研内容在 `plugins/unifyx_plugins/` 中维护。
 - Release 的 ZIP 提供可追溯到具体提交的原文链接、清单和本库许可证。查阅上游文件应遵循相应的许可。目录工具随仓库分发。
 
 ## 开发人员

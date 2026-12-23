@@ -28,13 +28,13 @@ class DistributionTest(unittest.TestCase):
             for stage in ("intake", "planning", "delivery"):
                 self.assertIn(
                     "https://github.com/Unifyx-Technology/unifyx-plugins/"
-                    f"blob/v{version}/plugins/unifyx-delivery/{stage}.md",
+                    f"blob/v{version}/plugins/unifyx_plugins/unifyx-delivery/{stage}.md",
                     index,
                 )
             self.assertNotIn("/blob/main/", index)
             self.assertNotIn(str(Path.home()), index)
 
     def test_cannot_bundle_external_or_private_files(self):
-        for name in ("sources/raw.md", ".env", "hooks.json", "../stray"):
+        for name in ("plugins/cursor_plugins/raw.md", ".env", "hooks.json", "../stray"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 package.build({name: b"data"})
