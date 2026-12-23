@@ -38,6 +38,21 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(required, {"demo"})
         self.assertEqual(required, selected)
 
+    def test_project_delivery_stages_resolve_locally_without_cursor(self):
+        registry = catalog.read_registry(catalog.ROOT, False)
+        required, _ = catalog.resolve(
+            registry, {"profiles": ["base", "engineering"]}
+        )
+        self.assertIn("unifyx-delivery", required)
+        self.assertEqual(
+            registry["entries"]["unifyx-delivery"]["paths"],
+            [
+                "plugins/unifyx-delivery/intake.md",
+                "plugins/unifyx-delivery/planning.md",
+                "plugins/unifyx-delivery/delivery.md",
+            ],
+        )
+
     def test_disallow_non_document_paths_and_policy_mistakes(self):
         for path in (
             "../private.md",

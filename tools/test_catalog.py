@@ -9,7 +9,7 @@ from pathlib import Path
 
 CLI = Path(__file__).with_name("catalog.py").resolve()
 TEAM = '[plugins]\nprofiles = ["base", "engineering"]\n'
-BASE = {"pstack", "cursor-team-kit", "agent-compatibility"}
+BASE = {"pstack", "cursor-team-kit", "agent-compatibility", "unifyx-delivery"}
 
 
 class SelectionTests(unittest.TestCase):
@@ -58,6 +58,14 @@ class SelectionTests(unittest.TestCase):
         self.cli("restore")
         self.assertEqual(BASE | {"thermos"}, self.selected())
         self.assertEqual(self.config.read_bytes(), before)
+
+    def test_delivery_remains_when_all_upstream_defaults_are_disabled(self):
+        for name in ("pstack", "cursor-team-kit", "agent-compatibility"):
+            self.cli("select", "--disable", name)
+        self.assertEqual(self.selected(), {"unifyx-delivery"})
+        before = self.personal.read_bytes()
+        self.cli("select", "--disable", "unifyx-delivery", success=False)
+        self.assertEqual(self.personal.read_bytes(), before)
 
     def test_unknown_restricted_and_conflicting_choices_do_not_write(self):
         for args in [

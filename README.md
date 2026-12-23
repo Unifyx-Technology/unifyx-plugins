@@ -4,6 +4,16 @@
 
 [工作流清单](registry.toml) · [贡献指南](CONTRIBUTING.md) · [发行索引](https://github.com/Unifyx-Technology/unifyx-plugins/releases) · [安全报告](SECURITY.md)
 
+## 项目交付
+
+`unifyx-delivery` 随目录提供。按当前任务选读，未检出上游资料时也能使用。
+
+| 任务 | Agent 工作 |
+| --- | --- |
+| [首次提出需求](plugins/unifyx-delivery/intake.md) | 从用户描述起草范围与可观察的验收条件，核对关键决策 |
+| [规划与实施](plugins/unifyx-delivery/planning.md) | 拆分里程碑，关联需求、组件和测试 |
+| [验收与交接](plugins/unifyx-delivery/delivery.md) | 核实测试证据、交付状态、未测风险和后续反馈 |
+
 ## 在项目中使用
 
 在通用模板或 ERP 模板生成的项目根目录运行。需要 Git、Make 和 Python 3.13。
@@ -37,6 +47,7 @@ profiles = ["base", "engineering"]
 
 | 选用方式 | 条目 |
 | --- | --- |
+| 必选 | `unifyx-delivery`，个人无法关闭 |
 | 默认 | `pstack`、`cursor-team-kit`、`agent-compatibility` |
 | 可选 | `thermos`、`teaching`、`create-plugin` |
 | 受限 | `orchestrate`、`continual-learning`，仅展示登记信息 |
