@@ -1,4 +1,4 @@
-version = "2.0.0"
+version = "2.1.0"
 
 # 组合是项目默认值。受限条目只能查阅登记信息。
 [profiles]
@@ -46,3 +46,9 @@ paths = ["skills/orchestrate/SKILL.md"]
 about = "涉及会话资料、钩子及项目指令写入"
 policy = "restricted"
 paths = ["skills/continual-learning/SKILL.md"]
+
+[entries.unifyx-delivery]
+origin = "unifyx"
+policy = "required"
+about = "从客户需求到里程碑、验收和交接"
+paths = ["intake.md", "planning.md", "delivery.md"]

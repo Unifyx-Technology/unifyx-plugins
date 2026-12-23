@@ -1,6 +1,7 @@
 """Only the reviewed index, provenance and company license may ship."""
 
 import io
+import tomllib
 import unittest
 import zipfile
 from pathlib import Path
@@ -23,6 +24,13 @@ class DistributionTest(unittest.TestCase):
             self.assertRegex(
                 index, r"github.com/cursor/plugins/blob/[a-f0-9]{40}/pstack/"
             )
+            version = tomllib.loads(archive.read("registry.toml").decode())["version"]
+            for stage in ("intake", "planning", "delivery"):
+                self.assertIn(
+                    "https://github.com/Unifyx-Technology/unifyx-plugins/"
+                    f"blob/v{version}/plugins/unifyx-delivery/{stage}.md",
+                    index,
+                )
             self.assertNotIn("/blob/main/", index)
             self.assertNotIn(str(Path.home()), index)
 
