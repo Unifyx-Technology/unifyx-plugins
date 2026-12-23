@@ -1,0 +1,4 @@
+[submodule "cursor-plugins"]
+	path = sources/cursor-plugins
+	url = https://github.com/cursor/plugins.git
+	shallow = true

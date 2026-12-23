@@ -1,0 +1,48 @@
+version = "2.0.0"
+
+# 组合是项目默认值。受限条目只能查阅登记信息。
+[profiles]
+base = ["agent-compatibility"]
+engineering = ["pstack", "cursor-team-kit"]
+
+[entries.pstack]
+about = "工程任务分流、缺陷复现与验证"
+paths = [
+  "skills/poteto-mode/SKILL.md",
+  "skills/poteto-mode/playbooks/investigation.md",
+  "skills/poteto-mode/playbooks/feature.md",
+  "skills/poteto-mode/playbooks/bug-fix.md",
+  "skills/poteto-mode/playbooks/refactoring.md",
+  "skills/poteto-mode/playbooks/session-pickup.md",
+  "skills/tdd/SKILL.md",
+]
+
+[entries.cursor-team-kit]
+about = "CI 排查、PR 材料与交付复核"
+paths = ["skills/fix-ci/SKILL.md", "skills/make-pr-easy-to-review/SKILL.md", "skills/verify-this/SKILL.md"]
+
+[entries.agent-compatibility]
+about = "核对项目指令、启动环境及验证入口"
+paths = ["skills/check-agent-compatibility/SKILL.md"]
+
+[entries.thermos]
+about = "代码审阅与风险复核"
+paths = ["skills/thermos/SKILL.md", "skills/thermo-nuclear-code-quality-review/SKILL.md"]
+
+[entries.teaching]
+about = "学习计划与复盘"
+paths = ["skills/create-learning-path/SKILL.md", "skills/run-learning-retrospective/SKILL.md"]
+
+[entries.create-plugin]
+about = "插件结构与提交审查"
+paths = ["skills/review-plugin-submission/SKILL.md"]
+
+[entries.orchestrate]
+about = "涉及云端代理和外部任务调度"
+policy = "restricted"
+paths = ["skills/orchestrate/SKILL.md"]
+
+[entries.continual-learning]
+about = "涉及会话资料、钩子及项目指令写入"
+policy = "restricted"
+paths = ["skills/continual-learning/SKILL.md"]
